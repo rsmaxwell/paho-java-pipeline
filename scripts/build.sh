@@ -17,7 +17,7 @@ cd "$root/project"
   git --version
 } 2>&1 | tee "$root/evidence/build-baseline.txt"
 mvn -B -ntp -Dmaven.repo.local="$MAVEN_CONFIG/repository" \
-  -pl org.eclipse.paho.mqttv5.client -am -DskipTests package \
+  -pl org.eclipse.paho.mqttv5.client -am -DskipTests ${MAVEN_EXTRA_ARGS:-} package \
   2>&1 | tee "$root/evidence/maven-build.log"
 shopt -s nullglob
 jars=(org.eclipse.paho.mqttv5.client/target/*.jar)

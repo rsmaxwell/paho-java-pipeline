@@ -14,6 +14,7 @@ pipeline {
   }
   parameters {
     string(name: 'PAHO_REVISION', defaultValue: '570ed6eeaba81b0865821fed6de0d36142fedfde', description: 'Upstream tag, branch or full commit SHA (initial default: v1.2.5)')
+    string(name: 'MAVEN_EXTRA_ARGS', defaultValue: '', description: 'Extra Maven arguments (e.g. -Dmaven.javadoc.skip=true for master, whose pom hard-codes /usr/bin/javadoc)')
   }
   stages {
     stage('Checkout') {
